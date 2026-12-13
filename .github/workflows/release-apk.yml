@@ -1,0 +1,69 @@
+name: Build release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Test
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/hijab-styles.apk
+          ls -la dist
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hijab-styles-apk
+          path: dist/hijab-styles.apk
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Hijab Styles 1.0.0
+          body: |
+            أول إصدار من تطبيق «أنماط لفات الحجاب».
+
+            - واجهة عربية كاملة من اليمين لليسار
+            - أربعة أنماط لفات مع صور توضيحية
+            - صفحات تفاصيل، بحث، محفوظات، وأدوات تنسيق
+
+            حمّلي الملف `hijab-styles.apk` وثبّتيه على أندرويد.
+          files: dist/hijab-styles.apk
+          fail_on_unmatched_files: true
