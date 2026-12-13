@@ -29,6 +29,7 @@ class HijabStyle {
   final String tag;
   final int minutes;
   final String category;
+
   /// 'hijab' for head wraps, 'niqab' for face veils.
   final String section;
   final String image;
@@ -99,7 +100,8 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     image: 'assets/images/styles/amira_cover.jpg',
     dark: false,
     description: 'حجاب الأميرة قطعتان: قبعة مطاطية ضيقة وطرحة أنبوبية تُسحب فوقها. لا يحتاج دبابيس ولا لف، ويُعرف في المراجع الإنجليزية بـ al-Amira.',
-    sourceTitle: 'Wikipedia — Types of hijab (al-Amira) + wikiHow — Put On a Hijab',
+    sourceTitle:
+        'Wikipedia — Types of hijab (al-Amira) + wikiHow — Put On a Hijab',
     sourceUrl: 'https://en.wikipedia.org/wiki/Types_of_hijab',
     steps: <StyleStep>[
       StyleStep(
@@ -204,8 +206,10 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     image: 'assets/images/styles/moroccan_cover.jpg',
     dark: true,
     description: 'الطريقة المغربية تعتمد على شالين: بندانه صغيرة تغطي منبت الشعر كعصابة، ثم شال كبير يُثبَّت تحت الذقن ويُرفع طرفه الأيمن إلى أعلى الرأس ويُثبَّت بدبوس مخفي. مظهر مرتب وواسع على الكتفين.',
-    sourceTitle: 'Princesse Foulard — Comment mettre, nouer le foulard marocain',
-    sourceUrl: 'https://www.princessefoulard.com/blog/hijab/nouer-foulard-marocain/',
+    sourceTitle:
+        'Princesse Foulard — Comment mettre, nouer le foulard marocain',
+    sourceUrl:
+        'https://www.princessefoulard.com/blog/hijab/nouer-foulard-marocain/',
     steps: <StyleStep>[
       StyleStep(
         text: 'ضعي البندانه الصغيرة على منبت الشعر مثل عصابة، بحيث تظهر قليلًا على الجبهة وتغطي كل الشعر الأمامي.',
@@ -414,7 +418,8 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     image: 'assets/images/styles/niqab_half_cover.jpg',
     dark: true,
     description: 'النقاب النصفي قطعة واحدة تغطي من جسر الأنف إلى أسفل، برباطين يُعقدان خلف الرأس، ويُلبس فوق الحجاب أو تحته. أخف أنواع النقاب وأسهلها في الارتداع والرفع.',
-    sourceTitle: 'Veil & Virtue — The Niqab Guide (half niqab) + Wikipedia — Niqab',
+    sourceTitle:
+        'Veil & Virtue — The Niqab Guide (half niqab) + Wikipedia — Niqab',
     sourceUrl: 'https://veilandvirtue.com/blogs/blog/the-niqab-guide',
     steps: <StyleStep>[
       StyleStep(
@@ -453,7 +458,8 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     sourceUrl: 'https://veilandvirtue.com/blogs/blog/the-niqab-guide',
     steps: <StyleStep>[
       StyleStep(
-        text: 'البسي الحجاب أو الخمار أولًا، فالنقاب الخليجي يُلبس فوقه دائمًا.',
+        text:
+            'البسي الحجاب أو الخمار أولًا، فالنقاب الخليجي يُلبس فوقه دائمًا.',
         image: 'assets/images/styles/niqab_gulf_1.jpg',
       ),
       StyleStep(
@@ -589,7 +595,8 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     image: 'assets/images/styles/niqab_flap_cover.jpg',
     dark: true,
     description: 'النقاب بالفلاب له طبقة علوية تُرفع عند الحاجة وتُنزل عند الظهور أمام الناس، دون خلع النقاب أو إعادة تثبيت الدبابيس. مناسب للعمل والدراسة.',
-    sourceTitle: 'Miraal Abayas — Niqab Styles (flip niqab) + Uluwia — flap niqab',
+    sourceTitle:
+        'Miraal Abayas — Niqab Styles (flip niqab) + Uluwia — flap niqab',
     sourceUrl: 'https://miraalabayas.com/blogs/miraal-fashion-journal-abaya-hijab-trends/niqab-styles-for-women',
     steps: <StyleStep>[
       StyleStep(
@@ -624,7 +631,8 @@ const List<HijabStyle> kStyles = <HijabStyle>[
     image: 'assets/images/styles/niqab_one_eye_cover.jpg',
     dark: true,
     description: 'نقاب بفتحة أفقية واحدة ضيقة على مستوى العينين، يغطي الوجه كله تقريبًا ويترك رؤية محدودة من شق واحد. أكثر الأنواع سترًا وينتشر في البيئات المحافظة.',
-    sourceTitle: 'Wikipedia — Niqab (Saudi one-eye style) + Adwa — أنواع النقاب',
+    sourceTitle:
+        'Wikipedia — Niqab (Saudi one-eye style) + Adwa — أنواع النقاب',
     sourceUrl: 'https://en.wikipedia.org/wiki/Niqab',
     steps: <StyleStep>[
       StyleStep(
@@ -683,13 +691,28 @@ const List<HijabStyle> kStyles = <HijabStyle>[
         image: 'assets/images/styles/niqab_triangle_5.jpg',
       ),
     ],
-  ),];
+  ),
+];
 
 /// The four hijab styles shown on the home grid, in RTL grid order.
-const List<String> kFeaturedIds = <String>['turkish', 'shayla', 'turban', 'egyptian'];
+const List<String> kFeaturedIds = <String>[
+  'turkish',
+  'shayla',
+  'turban',
+  'egyptian',
+];
 
 /// The niqab styles shown in the home niqab row.
-const List<String> kNiqabIds = <String>['niqab_half', 'niqab_gulf', 'niqab_saudi', 'niqab_double', 'niqab_butterfly', 'niqab_flap', 'niqab_one_eye', 'niqab_triangle'];
+const List<String> kNiqabIds = <String>[
+  'niqab_half',
+  'niqab_gulf',
+  'niqab_saudi',
+  'niqab_double',
+  'niqab_butterfly',
+  'niqab_flap',
+  'niqab_one_eye',
+  'niqab_triangle',
+];
 
 HijabStyle styleById(String id) => kStyles.firstWhere((s) => s.id == id);
 
@@ -702,19 +725,23 @@ List<HijabStyle> niqabStyles() =>
 List<HijabStyle> stylesForCategory(String category) {
   if (category == 'الكل') return kStyles;
   if (category == 'نقاب') return niqabStyles();
-  return kStyles.where((HijabStyle s) => !s.isNiqab && s.category == category).toList();
+  return kStyles
+      .where((HijabStyle s) => !s.isNiqab && s.category == category)
+      .toList();
 }
 
 List<HijabStyle> searchStyles(String query) {
   final String q = query.trim();
   if (q.isEmpty) return const <HijabStyle>[];
   return kStyles
-      .where((HijabStyle s) =>
-          s.name.contains(q) ||
-          s.category.contains(q) ||
-          s.tag.contains(q) ||
-          s.description.contains(q) ||
-          s.sourceTitle.contains(q))
+      .where(
+        (HijabStyle s) =>
+            s.name.contains(q) ||
+            s.category.contains(q) ||
+            s.tag.contains(q) ||
+            s.description.contains(q) ||
+            s.sourceTitle.contains(q),
+      )
       .toList();
 }
 
@@ -737,7 +764,7 @@ class SavedStore extends ChangeNotifier {
 
 class SavedScope extends InheritedNotifier<SavedStore> {
   const SavedScope({super.key, required SavedStore store, required super.child})
-      : super(notifier: store);
+    : super(notifier: store);
 
   static SavedStore of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<SavedScope>();

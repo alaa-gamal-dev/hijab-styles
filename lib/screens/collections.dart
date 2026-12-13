@@ -7,7 +7,11 @@ import 'style_detail.dart';
 
 /// Category / "see all" collection page.
 class CollectionScreen extends StatelessWidget {
-  const CollectionScreen({super.key, required this.category, this.embedded = false});
+  const CollectionScreen({
+    super.key,
+    required this.category,
+    this.embedded = false,
+  });
 
   final String category;
   final bool embedded;
@@ -28,7 +32,9 @@ class CollectionScreen extends StatelessWidget {
             ),
           )
         else
-          PageHeader(title: category == 'الكل' ? 'كل الأنماط' : 'أنماط $category'),
+          PageHeader(
+            title: category == 'الكل' ? 'كل الأنماط' : 'أنماط $category',
+          ),
         SizedBox(height: m(4)),
         Expanded(
           child: GridView.builder(
@@ -44,9 +50,8 @@ class CollectionScreen extends StatelessWidget {
               final HijabStyle style = styles[index];
               return StyleCard(
                 style: style,
-                onTap: () => Navigator.of(context).push(
-                  smoothRoute<void>(StyleDetailScreen(style: style)),
-                ),
+                onTap: () => Navigator.of(context)
+                    .push(smoothRoute<void>(StyleDetailScreen(style: style))),
               );
             },
           ),
@@ -58,9 +63,7 @@ class CollectionScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: AppBackground(
-        child: SafeArea(bottom: false, child: body),
-      ),
+      body: AppBackground(child: SafeArea(bottom: false, child: body)),
     );
   }
 }
@@ -93,7 +96,8 @@ class SavedTab extends StatelessWidget {
               : ListView.separated(
                   padding: EdgeInsets.fromLTRB(m(20), m(4), m(20), m(120)),
                   itemCount: styles.length,
-                  separatorBuilder: (BuildContext context, int index) => SizedBox(height: m(10)),
+                  separatorBuilder: (BuildContext context, int index) =>
+                      SizedBox(height: m(10)),
                   itemBuilder: (BuildContext context, int index) {
                     final HijabStyle style = styles[index];
                     return _ResultRow(
@@ -148,11 +152,18 @@ class _SearchScreenState extends State<SearchScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(m(14)),
-                    border: Border.all(color: AppColors.borderStrong, width: m(1)),
+                    border: Border.all(
+                      color: AppColors.borderStrong,
+                      width: m(1),
+                    ),
                   ),
                   child: Row(
                     children: <Widget>[
-                      AppIcon('ic_search', size: m(19), color: AppColors.inkSoft),
+                      AppIcon(
+                        'ic_search',
+                        size: m(19),
+                        color: AppColors.inkSoft,
+                      ),
                       SizedBox(width: m(9)),
                       Expanded(
                         child: TextField(
@@ -162,7 +173,8 @@ class _SearchScreenState extends State<SearchScreen> {
                           textDirection: TextDirection.rtl,
                           style: m.body.copyWith(color: AppColors.ink),
                           cursorColor: AppColors.plum,
-                          onChanged: (String value) => setState(() => _query = value),
+                          onChanged: (String value) =>
+                              setState(() => _query = value),
                           decoration: InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
@@ -179,7 +191,9 @@ class _SearchScreenState extends State<SearchScreen> {
               Expanded(
                 child: results.isEmpty
                     ? _EmptyState(
-                        title: _query.isEmpty ? 'ابدئي الكتابة للبحث' : 'لا توجد نتائج',
+                        title: _query.isEmpty
+                            ? 'ابدئي الكتابة للبحث'
+                            : 'لا توجد نتائج',
                         subtitle: _query.isEmpty
                             ? 'جرّبي كلمة مثل: شيفون، حيرير، توربان'
                             : 'جرّبي كلمة أخرى أو تصفّحي كل الأنماط',
@@ -187,13 +201,16 @@ class _SearchScreenState extends State<SearchScreen> {
                     : ListView.separated(
                         padding: EdgeInsets.fromLTRB(m(20), 0, m(20), m(120)),
                         itemCount: results.length,
-                        separatorBuilder: (BuildContext context, int index) => SizedBox(height: m(10)),
+                        separatorBuilder: (BuildContext context, int index) =>
+                            SizedBox(height: m(10)),
                         itemBuilder: (BuildContext context, int index) {
                           final HijabStyle style = results[index];
                           return _ResultRow(
                             style: style,
                             onTap: () => Navigator.of(context).push(
-                              smoothRoute<void>(StyleDetailScreen(style: style)),
+                              smoothRoute<void>(
+                                StyleDetailScreen(style: style),
+                              ),
                             ),
                           );
                         },
@@ -226,7 +243,11 @@ class _ResultRow extends StatelessWidget {
             child: SizedBox(
               width: m(64),
               height: m(64),
-              child: Image.asset(style.image, fit: BoxFit.cover, alignment: Alignment.topCenter),
+              child: Image.asset(
+                style.image,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
             ),
           ),
           SizedBox(width: m(12)),
@@ -234,7 +255,11 @@ class _ResultRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: <Widget>[
-                Text(style.name, style: m.listTitle, textAlign: TextAlign.right),
+                Text(
+                  style.name,
+                  style: m.listTitle,
+                  textAlign: TextAlign.right,
+                ),
                 SizedBox(height: m(4)),
                 Text(
                   '${style.category} • ${style.minutesLabel}',
@@ -245,7 +270,11 @@ class _ResultRow extends StatelessWidget {
             ),
           ),
           SizedBox(width: m(8)),
-          TagPill(label: style.tag, background: AppColors.cardLight, foreground: AppColors.plum),
+          TagPill(
+            label: style.tag,
+            background: AppColors.cardLight,
+            foreground: AppColors.plum,
+          ),
         ],
       ),
     );
@@ -273,18 +302,27 @@ class SavedListScreen extends StatelessWidget {
                 child: styles.isEmpty
                     ? const _EmptyState(
                         title: 'لا يوجد أنماط محفوظة بعد',
-                        subtitle: 'اضغطي على أي نمط ثم «احفظي هذا النمط» ليظهر هنا',
+                        subtitle:
+                            'اضغطي على أي نمط ثم «احفظي هذا النمط» ليظهر هنا',
                       )
                     : ListView.separated(
-                        padding: EdgeInsets.fromLTRB(m(20), m(8), m(20), m(120)),
+                        padding: EdgeInsets.fromLTRB(
+                          m(20),
+                          m(8),
+                          m(20),
+                          m(120),
+                        ),
                         itemCount: styles.length,
-                        separatorBuilder: (BuildContext context, int index) => SizedBox(height: m(10)),
+                        separatorBuilder: (BuildContext context, int index) =>
+                            SizedBox(height: m(10)),
                         itemBuilder: (BuildContext context, int index) {
                           final HijabStyle style = styles[index];
                           return _ResultRow(
                             style: style,
                             onTap: () => Navigator.of(context).push(
-                              smoothRoute<void>(StyleDetailScreen(style: style)),
+                              smoothRoute<void>(
+                                StyleDetailScreen(style: style),
+                              ),
                             ),
                           );
                         },
@@ -302,8 +340,16 @@ class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
   static const List<List<String>> _items = <List<String>>[
-    <String>['نمط جديد يناسبك', 'أضفنا «شيفون بطبقات» إلى قسم الشيفون.', 'الآن'],
-    <String>['تذكير العناية', 'لا تنسي روتين العناية بالبشرة الليلة.', 'قبل ساعتين'],
+    <String>[
+      'نمط جديد يناسبك',
+      'أضفنا «شيفون بطبقات» إلى قسم الشيفون.',
+      'الآن',
+    ],
+    <String>[
+      'تذكير العناية',
+      'لا تنسي روتين العناية بالبشرة الليلة.',
+      'قبل ساعتين',
+    ],
     <String>['لوحة الألوان', 'ألوان الموسم: الموف والكريمي.', 'أمس'],
     <String>['تم حفظ نمط', 'حفظتِ «حيرير تركي» في قائمتك.', 'أمس'],
   ];
@@ -323,7 +369,8 @@ class NotificationsScreen extends StatelessWidget {
                 child: ListView.separated(
                   padding: EdgeInsets.fromLTRB(m(20), m(8), m(20), m(120)),
                   itemCount: _items.length,
-                  separatorBuilder: (BuildContext context, int index) => SizedBox(height: m(10)),
+                  separatorBuilder: (BuildContext context, int index) =>
+                      SizedBox(height: m(10)),
                   itemBuilder: (BuildContext context, int index) {
                     final List<String> item = _items[index];
                     return SoftCard(
@@ -346,11 +393,22 @@ class NotificationsScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: <Widget>[
-                                Text(item[0], style: m.listTitle, textAlign: TextAlign.right),
+                                Text(
+                                  item[0],
+                                  style: m.listTitle,
+                                  textAlign: TextAlign.right,
+                                ),
                                 SizedBox(height: m(3)),
-                                Text(item[1], style: m.listSub, textAlign: TextAlign.right),
+                                Text(
+                                  item[1],
+                                  style: m.listSub,
+                                  textAlign: TextAlign.right,
+                                ),
                                 SizedBox(height: m(5)),
-                                Text(item[2], style: m.listSub.copyWith(fontSize: m(10.5))),
+                                Text(
+                                  item[2],
+                                  style: m.listSub.copyWith(fontSize: m(10.5)),
+                                ),
                               ],
                             ),
                           ),

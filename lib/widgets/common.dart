@@ -125,7 +125,11 @@ class _FlowerPainter extends CustomPainter {
       );
       canvas.restore();
     }
-    canvas.drawCircle(center, size.width * 0.13, Paint()..color = const Color(0xFFF3E4EF));
+    canvas.drawCircle(
+      center,
+      size.width * 0.13,
+      Paint()..color = const Color(0xFFF3E4EF),
+    );
   }
 
   @override
@@ -137,21 +141,34 @@ Route<T> smoothRoute<T>(Widget page) {
   return PageRouteBuilder<T>(
     transitionDuration: const Duration(milliseconds: 330),
     reverseTransitionDuration: const Duration(milliseconds: 240),
-    pageBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondary) => page,
-    transitionsBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondary, Widget child) {
-      final CurvedAnimation curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(begin: const Offset(0, 0.035), end: Offset.zero).animate(curved),
-          child: child,
-        ),
-      );
-    },
+    pageBuilder: (
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondary,
+    ) => page,
+    transitionsBuilder:
+        (
+          BuildContext context,
+          Animation<double> animation,
+          Animation<double> secondary,
+          Widget child,
+        ) {
+          final CurvedAnimation curved = CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          );
+          return FadeTransition(
+            opacity: curved,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.035),
+                end: Offset.zero,
+              ).animate(curved),
+              child: child,
+            ),
+          );
+        },
   );
 }
 
@@ -254,7 +271,11 @@ class SoftCard extends StatelessWidget {
       child: child,
     );
     if (onTap == null) return content;
-    return GestureDetector(onTap: onTap, behavior: HitTestBehavior.opaque, child: content);
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: content,
+    );
   }
 }
 
@@ -346,7 +367,8 @@ class StyleCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(m(20)),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: const Color(0xFF6B4A63).withValues(alpha: dark ? 0.20 : 0.12),
+              color: const Color(0xFF6B4A63)
+                  .withValues(alpha: dark ? 0.20 : 0.12),
               blurRadius: m(18),
               offset: Offset(0, m(8)),
             ),
@@ -397,7 +419,11 @@ class StyleCard extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: m(6)),
-                        TagPill(label: style.tag, background: pillBg, foreground: pillFg),
+                        TagPill(
+                          label: style.tag,
+                          background: pillBg,
+                          foreground: pillFg,
+                        ),
                       ],
                     ),
                   ],

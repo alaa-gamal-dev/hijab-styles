@@ -66,14 +66,23 @@ class StyleDetailScreen extends StatelessWidget {
                     SizedBox(height: m(10)),
                     Row(
                       children: <Widget>[
-                        MetaRow(label: style.minutesLabel, color: AppColors.inkSoft),
+                        MetaRow(
+                          label: style.minutesLabel,
+                          color: AppColors.inkSoft,
+                        ),
                         SizedBox(width: m(16)),
-                        AppIcon('ic_clock', size: m(13), color: AppColors.inkSoft),
+                        AppIcon(
+                          'ic_clock',
+                          size: m(13),
+                          color: AppColors.inkSoft,
+                        ),
                         SizedBox(width: m(5)),
                         Flexible(
                           child: Text(
                             style.category,
-                            style: m.cardMeta.copyWith(color: AppColors.inkSoft),
+                            style: m.cardMeta.copyWith(
+                              color: AppColors.inkSoft,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -81,10 +90,17 @@ class StyleDetailScreen extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: m(18)),
-                    Text(style.description, style: m.body, textAlign: TextAlign.right),
+                    Text(
+                      style.description,
+                      style: m.body,
+                      textAlign: TextAlign.right,
+                    ),
                     SizedBox(height: m(14)),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: m(12), vertical: m(10)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: m(12),
+                        vertical: m(10),
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.cardLight,
                         borderRadius: BorderRadius.circular(m(14)),
@@ -94,7 +110,10 @@ class StyleDetailScreen extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             'الطريقة الأصلية',
-                            style: m.tag.copyWith(color: AppColors.plum, fontWeight: FontWeight.w700),
+                            style: m.tag.copyWith(
+                              color: AppColors.plum,
+                              fontWeight: FontWeight.w700,
+                            ),
                             textAlign: TextAlign.right,
                           ),
                           SizedBox(height: m(4)),
@@ -106,7 +125,10 @@ class StyleDetailScreen extends StatelessWidget {
                           SizedBox(height: m(2)),
                           Text(
                             style.sourceUrl,
-                            style: m.cardMeta.copyWith(color: AppColors.inkSoft, fontSize: m(9)),
+                            style: m.cardMeta.copyWith(
+                              color: AppColors.inkSoft,
+                              fontSize: m(9),
+                            ),
                             textAlign: TextAlign.left,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -115,7 +137,11 @@ class StyleDetailScreen extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: m(22)),
-                    Text('خطوات اللفة', style: m.sectionTitle, textAlign: TextAlign.right),
+                    Text(
+                      'خطوات اللفة',
+                      style: m.sectionTitle,
+                      textAlign: TextAlign.right,
+                    ),
                     SizedBox(height: m(12)),
                     ...List<Widget>.generate(style.steps.length, (int index) {
                       final StyleStep step = style.steps[index];
@@ -153,14 +179,19 @@ class StyleDetailScreen extends StatelessWidget {
                                       ),
                                       child: Text(
                                         '${index + 1}',
-                                        style: m.tag.copyWith(fontWeight: FontWeight.w700),
+                                        style: m.tag.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: m(10)),
                                     Expanded(
                                       child: Text(
                                         step.text,
-                                        style: m.body.copyWith(color: AppColors.ink, height: 1.6),
+                                        style: m.body.copyWith(
+                                          color: AppColors.ink,
+                                          height: 1.6,
+                                        ),
                                         textAlign: TextAlign.right,
                                       ),
                                     ),

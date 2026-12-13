@@ -32,7 +32,12 @@ class _RootShellState extends State<RootShell> {
                 child: IndexedStack(
                   index: _index,
                   children: AppTab.values
-                      .map((AppTab tab) => KeyedSubtree(key: ValueKey<int>(tab.index), child: tab.screen))
+                      .map(
+                        (AppTab tab) => KeyedSubtree(
+                          key: ValueKey<int>(tab.index),
+                          child: tab.screen,
+                        ),
+                      )
                       .toList(),
                 ),
               ),
@@ -52,6 +57,7 @@ class _RootShellState extends State<RootShell> {
     );
   }
 }
+
 class BottomNav extends StatelessWidget {
   const BottomNav({super.key, required this.index, required this.onTap});
 

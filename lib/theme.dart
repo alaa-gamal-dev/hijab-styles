@@ -80,10 +80,8 @@ class M {
     color: AppColors.ink,
   );
 
-  TextStyle get chipActive => chip.copyWith(
-    color: Colors.white,
-    fontWeight: FontWeight.w600,
-  );
+  TextStyle get chipActive =>
+      chip.copyWith(color: Colors.white, fontWeight: FontWeight.w600);
 
   TextStyle get sectionTitle => TextStyle(
     fontFamily: 'Baloo',
@@ -138,10 +136,8 @@ class M {
     color: AppColors.inkMuted,
   );
 
-  TextStyle get navLabelActive => navLabel.copyWith(
-    color: AppColors.plum,
-    fontWeight: FontWeight.w700,
-  );
+  TextStyle get navLabelActive =>
+      navLabel.copyWith(color: AppColors.plum, fontWeight: FontWeight.w700);
 
   TextStyle get body => TextStyle(
     fontFamily: 'Cairo',
@@ -190,5 +186,6 @@ class MetricsScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(MetricsScope oldWidget) => oldWidget.metrics.f != metrics.f;
+  bool updateShouldNotify(MetricsScope oldWidget) =>
+      oldWidget.metrics.f != metrics.f;
 }

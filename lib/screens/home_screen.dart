@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../data.dart';
+import '../profile_store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/profile_avatar.dart';
 import 'collections.dart';
 import 'profile_screen.dart';
 import 'style_detail.dart';
@@ -19,19 +21,22 @@ class _HomeScreenState extends State<HomeScreen> {
   String _selectedCategory = 'الكل';
 
   void _openStyle(HijabStyle style) {
-    Navigator.of(context).push(smoothRoute<void>(StyleDetailScreen(style: style)));
+    Navigator.of(context)
+        .push(smoothRoute<void>(StyleDetailScreen(style: style)));
   }
 
   void _openCategory(String category) {
     setState(() => _selectedCategory = category);
-    Navigator.of(context).push(smoothRoute<void>(CollectionScreen(category: category)));
+    Navigator.of(context)
+        .push(smoothRoute<void>(CollectionScreen(category: category)));
   }
 
   @override
   Widget build(BuildContext context) {
     final m = MetricsScope.of(context);
-    final List<HijabStyle> featured =
-        kFeaturedIds.map(styleById).toList(growable: false);
+    final List<HijabStyle> featured = kFeaturedIds
+        .map(styleById)
+        .toList(growable: false);
 
     return SingleChildScrollView(
       physics: const ClampingScrollPhysics(),
@@ -43,34 +48,31 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: m(20)),
             child: _Header(
-              onAvatarTap: () => Navigator.of(context).push(
-                smoothRoute<void>(const ProfileScreen(standalone: true)),
-              ),
-              onBellTap: () => Navigator.of(context).push(
-                smoothRoute<void>(const NotificationsScreen()),
-              ),
-              onBookmarkTap: () => Navigator.of(context).push(
-                smoothRoute<void>(const SavedListScreen()),
-              ),
+              onAvatarTap: () => Navigator.of(
+                context,
+              ).push(smoothRoute<void>(const ProfileScreen(standalone: true))),
+              onBellTap: () =>
+                  Navigator.of(context)
+                      .push(smoothRoute<void>(const NotificationsScreen())),
+              onBookmarkTap: () =>
+                  Navigator.of(context)
+                      .push(smoothRoute<void>(const SavedListScreen())),
             ),
           ),
           SizedBox(height: m(16)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: m(21)),
             child: _SearchBar(
-              onTap: () => Navigator.of(context).push(
-                smoothRoute<void>(const SearchScreen()),
-              ),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(smoothRoute<void>(const SearchScreen())),
               onFilterTap: () => Navigator.of(context).push(
                 smoothRoute<void>(const CollectionScreen(category: 'الكل')),
               ),
             ),
           ),
           SizedBox(height: m(21)),
-          _CategoryStrip(
-            selected: _selectedCategory,
-            onSelect: _openCategory,
-          ),
+          _CategoryStrip(selected: _selectedCategory, onSelect: _openCategory),
           SizedBox(height: m(22)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: m(22)),
@@ -96,10 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               itemBuilder: (BuildContext context, int index) {
                 final HijabStyle style = featured[index];
-                return StyleCard(
-                  style: style,
-                  onTap: () => _openStyle(style),
-                );
+                return StyleCard(style: style, onTap: () => _openStyle(style));
               },
             ),
           ),
@@ -150,7 +149,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: 'tile_outfit',
                     label: 'تنسيق الأزياء',
                     onTap: () => Navigator.of(context).push(
-                      smoothRoute<void>(const ToolDetailScreen(tool: LifestyleTool.outfit)),
+                      smoothRoute<void>(
+                        const ToolDetailScreen(tool: LifestyleTool.outfit),
+                      ),
                     ),
                   ),
                 ),
@@ -160,7 +161,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: 'tile_palette',
                     label: 'لوحة الألوان',
                     onTap: () => Navigator.of(context).push(
-                      smoothRoute<void>(const ToolDetailScreen(tool: LifestyleTool.palette)),
+                      smoothRoute<void>(
+                        const ToolDetailScreen(tool: LifestyleTool.palette),
+                      ),
                     ),
                   ),
                 ),
@@ -170,7 +173,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: 'tile_fabric',
                     label: 'العناية بالأقمشة',
                     onTap: () => Navigator.of(context).push(
-                      smoothRoute<void>(const ToolDetailScreen(tool: LifestyleTool.fabric)),
+                      smoothRoute<void>(
+                        const ToolDetailScreen(tool: LifestyleTool.fabric),
+                      ),
                     ),
                   ),
                 ),
@@ -180,7 +185,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: 'tile_skin',
                     label: 'العناية بالبشرة',
                     onTap: () => Navigator.of(context).push(
-                      smoothRoute<void>(const ToolDetailScreen(tool: LifestyleTool.skin)),
+                      smoothRoute<void>(
+                        const ToolDetailScreen(tool: LifestyleTool.skin),
+                      ),
                     ),
                   ),
                 ),
@@ -212,28 +219,12 @@ class _Header extends StatelessWidget {
       children: <Widget>[
         GestureDetector(
           onTap: onAvatarTap,
-          child: Container(
-            width: m(40),
-            height: m(40),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(m(13)),
-              border: Border.all(color: Colors.white, width: m(1.5)),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: const Color(0xFF6B4A63).withValues(alpha: 0.12),
-                  blurRadius: m(10),
-                  offset: Offset(0, m(4)),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(m(11.5)),
-              child: Image.asset(
-                'assets/images/avatar.jpg',
-                fit: BoxFit.cover,
-                filterQuality: FilterQuality.high,
-              ),
-            ),
+          child: const ProfileAvatar(
+            size: 40,
+            cornerRadius: 13,
+            borderWidth: 1.5,
+            shadowBlur: 10,
+            shadowOffset: 4,
           ),
         ),
         SizedBox(width: m(10)),
@@ -247,7 +238,7 @@ class _Header extends StatelessWidget {
                 children: <Widget>[
                   Flexible(
                     child: Text(
-                      'مرحبًا، سارة',
+                      'مرحبًا، ${ProfileScope.of(context).name}',
                       style: m.greeting,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -347,7 +338,8 @@ class _CategoryStrip extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: m(21)),
         physics: const BouncingScrollPhysics(),
         itemCount: kCategories.length,
-        separatorBuilder: (BuildContext context, int index) => SizedBox(width: m(9)),
+        separatorBuilder: (BuildContext context, int index) =>
+            SizedBox(width: m(9)),
         itemBuilder: (BuildContext context, int index) {
           final String category = kCategories[index];
           final bool active = category == selected;
@@ -375,10 +367,7 @@ class _CategoryStrip extends StatelessWidget {
                       ]
                     : null,
               ),
-              child: Text(
-                category,
-                style: active ? m.chipActive : m.chip,
-              ),
+              child: Text(category, style: active ? m.chipActive : m.chip),
             ),
           );
         },
@@ -428,7 +417,11 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _LifeTile extends StatelessWidget {
-  const _LifeTile({required this.icon, required this.label, required this.onTap});
+  const _LifeTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final String icon;
   final String label;
