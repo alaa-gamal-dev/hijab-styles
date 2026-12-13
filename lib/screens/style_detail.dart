@@ -82,36 +82,89 @@ class StyleDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: m(18)),
                     Text(style.description, style: m.body, textAlign: TextAlign.right),
+                    SizedBox(height: m(14)),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: m(12), vertical: m(10)),
+                      decoration: BoxDecoration(
+                        color: AppColors.cardLight,
+                        borderRadius: BorderRadius.circular(m(14)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Text(
+                            'الطريقة الأصلية',
+                            style: m.tag.copyWith(color: AppColors.plum, fontWeight: FontWeight.w700),
+                            textAlign: TextAlign.right,
+                          ),
+                          SizedBox(height: m(4)),
+                          Text(
+                            style.sourceTitle,
+                            style: m.cardMeta.copyWith(color: AppColors.ink),
+                            textAlign: TextAlign.right,
+                          ),
+                          SizedBox(height: m(2)),
+                          Text(
+                            style.sourceUrl,
+                            style: m.cardMeta.copyWith(color: AppColors.inkSoft, fontSize: m(9)),
+                            textAlign: TextAlign.left,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
                     SizedBox(height: m(22)),
                     Text('خطوات اللفة', style: m.sectionTitle, textAlign: TextAlign.right),
                     SizedBox(height: m(12)),
                     ...List<Widget>.generate(style.steps.length, (int index) {
+                      final StyleStep step = style.steps[index];
                       return Padding(
-                        padding: EdgeInsets.only(bottom: m(10)),
+                        padding: EdgeInsets.only(bottom: m(14)),
                         child: SoftCard(
-                          padding: EdgeInsets.symmetric(horizontal: m(14), vertical: m(12)),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          padding: EdgeInsets.all(m(10)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: <Widget>[
-                              Container(
-                                width: m(24),
-                                height: m(24),
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.pillActive,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  '${index + 1}',
-                                  style: m.tag.copyWith(fontWeight: FontWeight.w700),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(m(16)),
+                                child: AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Image.asset(
+                                    step.image,
+                                    fit: BoxFit.cover,
+                                    filterQuality: FilterQuality.high,
+                                  ),
                                 ),
                               ),
-                              SizedBox(width: m(10)),
-                              Expanded(
-                                child: Text(
-                                  style.steps[index],
-                                  style: m.body.copyWith(color: AppColors.ink, height: 1.6),
-                                  textAlign: TextAlign.right,
+                              SizedBox(height: m(10)),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: m(4)),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Container(
+                                      width: m(24),
+                                      height: m(24),
+                                      alignment: Alignment.center,
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.pillActive,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        '${index + 1}',
+                                        style: m.tag.copyWith(fontWeight: FontWeight.w700),
+                                      ),
+                                    ),
+                                    SizedBox(width: m(10)),
+                                    Expanded(
+                                      child: Text(
+                                        step.text,
+                                        style: m.body.copyWith(color: AppColors.ink, height: 1.6),
+                                        textAlign: TextAlign.right,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],

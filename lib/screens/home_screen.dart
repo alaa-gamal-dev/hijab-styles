@@ -105,6 +105,38 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SizedBox(height: m(29)),
           Padding(
+            padding: EdgeInsets.symmetric(horizontal: m(22)),
+            child: _SectionHeader(
+              title: 'أنماط النقاب',
+              action: 'عرض الكل',
+              onAction: () => _openCategory('نقاب'),
+            ),
+          ),
+          SizedBox(height: m(16)),
+          SizedBox(
+            height: m(206),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: m(22)),
+              physics: const BouncingScrollPhysics(),
+              itemCount: kNiqabIds.length,
+              separatorBuilder: (BuildContext context, int index) =>
+                  SizedBox(width: m(14)),
+              itemBuilder: (BuildContext context, int index) {
+                final HijabStyle style = styleById(kNiqabIds[index]);
+                return SizedBox(
+                  width: m(158),
+                  child: StyleCard(
+                    style: style,
+                    imageHeight: 96,
+                    onTap: () => _openStyle(style),
+                  ),
+                );
+              },
+            ),
+          ),
+          SizedBox(height: m(29)),
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: m(20)),
             child: _SectionHeader(title: 'تنسيقات ونمط الحياة'),
           ),

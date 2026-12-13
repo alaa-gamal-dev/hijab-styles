@@ -27,17 +27,17 @@ void main() {
 
     expect(find.text('مرحبًا، سارة'), findsOneWidget);
     expect(find.text('أنماط لفات الحجاب'), findsOneWidget);
-    expect(find.text('شيفون منسدل'), findsOneWidget);
-    expect(find.text('حيرير تركي'), findsOneWidget);
-    expect(find.text('توربان عصري'), findsOneWidget);
-    expect(find.text('قطن يومي'), findsOneWidget);
+    expect(find.text('لفة تركية'), findsOneWidget);
+    expect(find.text('شيلة خليجية'), findsOneWidget);
+    expect(find.text('توربان'), findsOneWidget);
+    expect(find.text('لفة مصرية'), findsOneWidget);
     expect(find.text('تنسيقات ونمط الحياة'), findsOneWidget);
   });
 
   testWidgets('tapping a style card opens its detail page', (WidgetTester tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.text('شيفون منسدل'));
+    await tester.tap(find.text('لفة تركية'));
     await tester.pumpAndSettle();
     drainLayoutOverflow(tester);
 
