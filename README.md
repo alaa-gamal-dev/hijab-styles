@@ -54,3 +54,30 @@ flutter build web --release # web build
 ```
 
 The GitHub Actions workflow in `.github/workflows/release-apk.yml` builds the release APK on every push to `main` and publishes it as a release asset.
+
+## الأنماط والمصادر · Styles and sources
+
+Eighteen wraps, each a recognised method with a published origin. No two are the same wrap under a different name.
+
+| # | النمط | Method | المصدر |
+| --- | --- | --- | --- |
+| 1 | لفة تركية | Turkish square scarf over an undercap, pinned at the sides | [Wikipedia — Types of hijab](https://en.wikipedia.org/wiki/Types_of_hijab) · [Modefa / Armine square hijab](https://www.mymodefa.com/pages/how-to-tie-a-silk-hijab) |
+| 2 | أميرة (قطعتان) | al-Amira two-piece cap and tube | [Wikipedia — Types of hijab](https://en.wikipedia.org/wiki/Types_of_hijab) · [wikiHow](https://www.wikihow.com/Put-On-a-Hijab) |
+| 3 | شيلة خليجية | Khaleeji shayla, long rectangle draped behind | [Uluwia — How to wear a sheila](https://uluwia.com/blog/how-to-wear-a-sheila) |
+| 4 | لفة مصرية | Egyptian cotton wrap, no pins, ends tucked into the top | [Emma — لفات حجاب مصرية](https://youremma.com/en-ma/blogs/news/%D8%A3%D9%81%D8%B6%D9%84-5-%D9%84%D9%81%D8%A7%D8%AA-%D8%AD%D8%AC%D8%A7%D8%A8-%D9%85%D8%B5%D8%B1%D9%8A%D8%A9) |
+| 5 | لفة مغربية | Moroccan two-scarf wrap, end lifted over the crown | [Princesse Foulard](https://www.princessefoulard.com/blog/hijab/nouer-foulard-marocain/) |
+| 6 | توربان | Turban, two scarves knotted at the crown | [Muskajahan turban tutorial](https://muskajahan.com/2015/06/quick-and-simple-turban-hijab-tutorial-hijab-fashion-blog/) |
+| 7 | مربع مطوي | Square folded to a triangle, corners crossed and pinned behind | [wikiHow](https://www.wikihow.com/Put-On-a-Hijab) · [Um Anas](https://umanas.ca/how-to-tie-square-hijab/) |
+| 8 | جيرسي بلا دبابيس | Jersey no-pin wrap, end tucked into the top | [Haute Hijab](https://blog.hautehijab.com/post/3-hijab-styles-guide-step-by-step-with-pictures) |
+| 9 | بشمينا | Pashmina drape, inner cap and magnet under the chin | [Harraku](https://harraku.com/en/blogs/news/tutorial-hijab-pashmina) |
+| 10 | حجاب عروس | Bridal hijab with raised volume and a pinned necklace | [Silq Rose](https://silqrose.com/how-to-style-your-bridal-hijab/) |
+| 11 | نقاب نصفي | Half niqab, ties behind the head | [Veil & Virtue](https://veilandvirtue.com/blogs/blog/the-niqab-guide) · [Wikipedia — Niqab](https://en.wikipedia.org/wiki/Niqab) |
+| 12 | نقاب خليجي | Single-layer Gulf niqab, forehead band and eye slit | [Veil & Virtue](https://veilandvirtue.com/blogs/blog/the-niqab-guide) |
+| 13 | نقاب سعودي | Saudi niqab with a stiffened forehead band | [Uluwia — Types of niqab](https://uluwia.com/blog/niqab-types-explained) |
+| 14 | نقاب بطبقتين | Two-layer niqab with a sheer eye veil | [Veil & Virtue](https://veilandvirtue.com/blogs/blog/the-niqab-guide) |
+| 15 | نقاب فراشة | Butterfly niqab, wide panel standing off the cheeks | [Miraal Abayas](https://miraalabayas.com/blogs/miraal-fashion-journal-abaya-hijab-trends/niqab-styles-for-women) |
+| 16 | نقاب بفلاب | Flap niqab, upper flap lifted or dropped | [Miraal Abayas](https://miraalabayas.com/blogs/miraal-fashion-journal-abaya-hijab-trends/niqab-styles-for-women) |
+| 17 | نقاب عين واحدة | One-slit niqab | [Wikipedia — Niqab](https://en.wikipedia.org/wiki/Niqab) · [Adwa](https://adawbrand.com/blog/%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%A8/a-1034646863) |
+| 18 | نقاب مثلث | Triangular niqab, point at the nose bridge | [Adwa](https://adawbrand.com/blog/%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%A8/a-1034646863) |
+
+Each style carries its own illustrated steps: `assets/images/styles/<id>_cover.jpg` plus `<id>_1.jpg` … `<id>_5.jpg`, all drawn in the app's flat illustration style with the same character.
