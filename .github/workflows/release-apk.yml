@@ -19,7 +19,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          # AGP 9's lint runs on JDK 21; on 17 the release build dies in
+          # image_picker_android's lintVitalAnalyzeRelease task.
+          java-version: '21'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
