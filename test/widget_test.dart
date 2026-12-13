@@ -48,6 +48,8 @@ void main() {
   testWidgets('tapping a lifestyle tile opens its tool page', (WidgetTester tester) async {
     await pumpApp(tester);
 
+    await tester.ensureVisible(find.text('لوحة الألوان'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('لوحة الألوان'));
     await tester.pumpAndSettle();
     drainLayoutOverflow(tester);
